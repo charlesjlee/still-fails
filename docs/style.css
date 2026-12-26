@@ -33,11 +33,11 @@ body {
   font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 main { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
+main.wide { max-width: 1060px; }
 a { color: var(--link); }
 
 .intro h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 8px; }
-.tagline { font-size: 21px; font-style: italic; margin: 0 0 10px; }
-.lede { font-size: 18px; margin: 0 0 4px; }
+.lede { font-size: 20px; margin: 0 0 6px; max-width: 44em; }
 .muted, .note, .source { color: var(--ink-2); }
 .note, .source { font-size: 14px; }
 .intro .muted { margin: 0 0 8px; }
@@ -80,42 +80,55 @@ section { margin-top: 26px; }
 section h2 { font-size: 22px; margin: 0 0 8px; }
 .intro p { margin: 6px 0; }
 
-/* Behavior and scenario tables: a dot per scenario, on a 0–100% track, filled when it still reproduces. */
+/* Behavior and scenario tables. Home: a square per scenario. A behavior's page: a box per run. */
 table.behaviors, table.scenarios, table.latest { border-collapse: collapse; width: 100%; font-size: 15px; margin: 6px 0; }
 .behaviors th, .behaviors td, .scenarios th, .scenarios td, .latest th, .latest td {
-  text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
-.behaviors thead th, .scenarios thead th { font-weight: 600; font-size: 14px; border-bottom-color: var(--border); white-space: nowrap; }
+  text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.latest th, .latest td { padding: 7px 14px 7px 0; }
+.behaviors thead th, .scenarios thead th { font-weight: 600; font-size: 14px; border-bottom-color: var(--border); white-space: nowrap; padding-bottom: 6px; }
 .behaviors tbody th, .scenarios tbody th, .latest tbody th { font-weight: 400; }
-.behaviors tbody th a { font-weight: 600; }
-.behaviors tbody th { width: 30%; padding-right: 20px; }
-@media (min-width: 601px) { table.single th, table.single td { width: 50%; } }
-.behaviors td { white-space: nowrap; }
+.behaviors tbody th a { font-weight: 600; font-size: 16px; color: var(--ink); }
+.behaviors tbody th { width: 34%; padding-right: 20px; }
+.scenarios tbody th { width: 30%; padding-right: 20px; }
 table caption { text-align: left; font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; padding-bottom: 4px; }
 .latest td.note { font-size: 14px; }
-svg.strip, svg.track { vertical-align: middle; overflow: visible; }
-.guide { stroke: var(--rule); stroke-width: 1; }
-.shift { stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; }
-.shift.up { stroke: #d9534f; }
-.shift.down { stroke: #2b8a3e; }
-.dot { fill: var(--spark); fill-opacity: 0.55; stroke: var(--surface); stroke-width: 1; }
-.dot.hollow { fill: var(--surface); fill-opacity: 1; stroke: var(--spark); stroke-width: 1.5; }
-svg.track .dot { fill-opacity: 1; }
-.count { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
-.prev-note { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
-.delta { display: block; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.delta.up { color: #c0392b; }
-.delta.down { color: #2b8a3e; }
-@media (prefers-color-scheme: dark) {
-  .delta.up { color: #f08078; }
-  .delta.down { color: #63c778; }
-}
-.group-h { font-size: 17px; font-weight: 650; margin: 18px 0 4px; }
-.contrast-h { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.sq { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 2px solid var(--spark); }
+.sq.on { background: var(--spark); }
+a.sq:hover, a.sq:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.squares { display: flex; flex-wrap: wrap; gap: 4px; max-width: 232px; }
+.squares.small { max-width: none; margin-bottom: 12px; }
+.squares.small .sq { width: 10px; height: 10px; border-width: 1.5px; border-radius: 2px; }
+.count { display: block; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.count strong { font-size: 19px; }
+.tries { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 10px; }
+.tries i { display: block; width: 11px; height: 16px; border-radius: 2px; border: 1.5px solid var(--spark); }
+.tries i.on { background: var(--spark); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 15px; margin: 10px 0 4px; }
+.key .k { display: inline-flex; align-items: center; gap: 7px; }
+.key .tries { margin-right: 0; }
+details.told { margin-top: 6px; }
+details.told summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.told-model { margin: 10px 0 6px; font-size: 15px; }
+
+/* The homepage's count per model and its example cards. */
+.tiles { display: flex; flex-wrap: wrap; gap: 16px; margin: 22px 0 4px; }
+.tile { flex: 1 1 300px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.tile p { margin: 0; }
+.tile .who { font-weight: 600; }
+.tile .big { font-size: 44px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .what { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; font-size: 15.5px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+.card p { margin: 6px 0; }
+.card .label { margin: 12px 0 4px; }
+.card .muted { font-size: 14px; margin-top: 12px; }
+.card blockquote, .card pre.literal { font-size: 15px; }
+.group-h { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin: 26px 0 2px; }
 tr.archived th, tr.archived td { color: var(--ink-2); }
 .switch label.prev-tab { color: var(--ink-2); border-style: dashed; }
 .cell { white-space: nowrap; }
 .cell .num { font-size: 15px; }
-.key svg { vertical-align: -1px; }
 ul.gone { padding-left: 20px; }
 ul.gone li { margin: 6px 0; }
 blockquote.grader { font-size: 15px; }
@@ -135,9 +148,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline
 .preview p, .featured p { margin: 6px 0; }
 .preview .go, .featured .go { font-size: 17px; margin: 10px 0 12px; }
 .featured .label { margin-top: 0; }
-
-/* Plot labels. */
-.axis { font-size: 10px; fill: var(--ink-2); }
 
 /* Scenario pages: orientation, the model switch, one panel per model, and the grader's note. */
 .orient { font-size: 17px; }
@@ -178,19 +188,20 @@ ul.below li { margin: 6px 0; }
   .intro h1 { font-size: 32px; }
   .lede { font-size: 18px; }
   table.results { font-size: 14px; }
-  .tagline { font-size: 18px; }
   .behaviors th, .behaviors td, .scenarios th, .scenarios td { padding-right: 6px; }
   .behaviors tbody th, .scenarios tbody th { font-size: 14px; }
   table.scenarios, .scenarios tbody { display: block; }
   .scenarios thead { display: none; }
-  .scenarios tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); column-gap: 10px; border-bottom: 1px solid var(--rule); padding: 6px 0; }
-  .scenarios tbody th { grid-column: 1 / -1; text-align: left; }
+  .scenarios tr { display: grid; grid-template-columns: 1fr; column-gap: 10px; border-bottom: 1px solid var(--rule); padding: 6px 0; }
+  .scenarios tbody th { grid-column: 1 / -1; text-align: left; width: auto; }
   .scenarios th, .scenarios td { border-bottom: 0; padding: 2px 0; }
-  .scenarios td.cell::before { content: attr(data-model) ": "; color: var(--ink-2); font-size: 13px; }
+  .scenarios td.cell::before { content: attr(data-model) ": "; color: var(--ink-2); font-size: 13px; display: inline-block; min-width: 96px; }
   table.behaviors, .behaviors tbody { display: block; }
   .behaviors thead { display: none; }
   .behaviors td { white-space: normal; min-width: 0; }
-  svg.strip { width: 100%; max-width: 240px; height: auto; }
+  .tries { gap: 2px; }
+  .tries i { width: 8px; }
+  .tile .big { font-size: 36px; }
   .behaviors tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 10px; border-bottom: 1px solid var(--rule); padding: 6px 0; }
   .behaviors tbody th { grid-column: 1 / -1; width: auto; }
   .behaviors th, .behaviors td { border-bottom: 0; padding: 2px 0; }
